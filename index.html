@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCSE Mathematics Test - Mean, Median, Mode and Range</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- MathJax Configuration -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            svg: {
+                fontCache: 'global'
+            },
+            startup: {
+                pageReady: () => {
+                    return MathJax.startup.defaultPageReady().then(() => {
+                        if (typeof renderMath === 'function') {
+                            renderMath();
+                        }
+                    });
+                }
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .straight-line-question {
+            white-space: nowrap !important;
+            overflow-x: auto !important;
+            display: block !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+            padding-bottom: 6px !important;
+        }
+        .straight-line-question *, 
+        .straight-line-question mjx-container, 
+        .straight-line-question mjx-math, 
+        .straight-line-question span {
+            white-space: nowrap !important;
+            display: inline-block !important;
+            vertical-align: middle !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between antialiased">
+
+    <header class="bg-slate-900 text-white shadow-md border-b-4 border-indigo-500 py-4 px-6 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="bg-indigo-600 text-white p-2.5 rounded-xl font-bold text-xl flex items-center justify-center shadow-lg">
+                    <i class="fa-solid fa-chart-column text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-md md:text-lg font-extrabold tracking-tight">GCSE Mathematics Test</h1>
+                    <p class="text-xs text-slate-400 font-medium">Topic: Mean, Median, Mode, and Range</p>
+                </div>
+            </div>
+            
+            <!-- Live 20-Minute Timer -->
+            <div id="live-info-bar" class="flex items-center space-x-4 md:space-x-6">
+                <div id="timer-box" class="flex items-center space-x-2 bg-slate-800 px-4 py-2 rounded-xl border border-slate-700 transition-all duration-300">
+                    <i id="timer-icon" class="fa-regular fa-clock text-indigo-400 text-lg"></i>
+                    <span id="timer-text" class="font-mono font-bold text-sm md:text-lg text-indigo-400">20:00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-6 space-y-6">
+        
+        <section id="results-screen" class="hidden space-y-6">
+            <div class="bg-slate-900 rounded-3xl text-white shadow-xl border border-slate-800 overflow-hidden relative">
+                <div class="absolute -right-12 -top-12 text-slate-800 text-9xl opacity-20 pointer-events-none transform rotate-12">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                
+                <div class="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-10">
+                    <div class="lg:col-span-4 flex flex-col items-center justify-center text-center">
+                        <div class="relative w-36 h-36 flex items-center justify-center bg-slate-800 rounded-full border-4 border-indigo-500 shadow-inner">
+                            <div class="text-center">
+                                <span id="final-marks-display" class="text-3xl md:text-4xl font-black text-indigo-400">0/10</span>
+                                <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">Marks Scored</p>
+                                <span id="final-percentage-display" class="text-[10px] font-bold text-white bg-slate-700 px-2 py-0.5 rounded-full mt-1.5 inline-block">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 space-y-2 text-center lg:text-left">
+                        <span class="text-[10px] font-extrabold tracking-widest text-indigo-400 uppercase">Assessment Completed</span>
+                        <h2 class="text-xl md:text-2xl font-black text-white">Your Certificate of Outcome</h2>
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 mt-1">
+                            <div id="grade-badge" class="px-5 py-1.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-black text-xl rounded-xl shadow-md border border-indigo-500 flex items-center justify-center min-w-[100px] tracking-wide">
+                                GRADE U
+                            </div>
+                            <div class="text-xs text-slate-300 text-center sm:text-left">
+                                <p class="text-[10px] text-slate-400">Date: <span id="cert-exam-date">---</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-3 bg-slate-800/80 p-4 rounded-xl border border-slate-700/60 space-y-2.5">
+                        <h4 class="text-[10px] font-extrabold text-slate-400 tracking-wider uppercase">Exam Statistics</h4>
+                        <div class="grid grid-cols-2 gap-2 text-[10px] font-bold">
+                            <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-700/30">
+                                <span class="text-slate-400 block mb-0.5">Correct Qs</span>
+                                <span id="stat-correct-count" class="font-extrabold text-indigo-400 text-xs">0 / 10</span>
+                            </div>
+                            <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-700/30">
+                                <span class="text-slate-400 block mb-0.5">Time Taken</span>
+                                <span id="stat-time-taken" class="font-extrabold text-amber-400 text-xs">0m 0s</span>
+                            </div>
+                            <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-700/30">
+                                <span class="text-slate-400 block mb-0.5">Non-Calculator</span>
+                                <span id="stat-sub-noncalc" class="font-extrabold text-white text-xs">0%</span>
+                            </div>
+                            <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-700/30">
+                                <span class="text-slate-400 block mb-0.5">Calculator</span>
+                                <span id="stat-sub-calc" class="font-extrabold text-white text-xs">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Examiner's Diagnostic Report Section -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-slate-50 px-5 py-4 border-b border-slate-200 flex justify-between items-center">
+                    <div class="flex items-center gap-2">
+                        <span class="text-slate-500"><i class="fa-solid fa-pen-nib text-sm"></i></span>
+                        <h3 class="font-black text-slate-800 uppercase tracking-tight text-xs">GCSE Examiner's Diagnostic Analysis</h3>
+                    </div>
+                    <span class="text-[9px] bg-slate-200 text-slate-600 px-2.5 py-1 rounded font-extrabold uppercase">Feedback Report</span>
+                </div>
+                
+                <div class="p-6 space-y-6">
+                    <div class="border-l-4 border-indigo-500 pl-4 py-0.5">
+                        <h4 class="font-extrabold text-slate-800 text-sm">Examiner's Assessment Summary</h4>
+                        <p id="examiner-summary-text" class="text-slate-600 text-xs leading-relaxed mt-1"></p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-emerald-50 rounded-2xl p-4 border border-emerald-100">
+                            <h4 class="font-black text-emerald-800 text-xs flex items-center gap-2 uppercase tracking-wide">
+                                <span class="bg-emerald-100 text-emerald-600 p-1 rounded-md text-[10px]"><i class="fa-solid fa-circle-check"></i></span>
+                                Core Strengths Identified
+                            </h4>
+                            <ul id="examiner-strengths-list" class="mt-3 text-xs space-y-2 text-slate-700 list-disc pl-4 font-medium"></ul>
+                        </div>
+
+                        <div class="bg-amber-50 rounded-2xl p-4 border border-amber-100">
+                            <h4 class="font-black text-amber-800 text-xs flex items-center gap-2 uppercase tracking-wide">
+                                <span class="bg-amber-100 text-amber-600 p-1 rounded-md text-[10px]"><i class="fa-solid fa-circle-exclamation"></i></span>
+                                Targets for Improvement
+                            </h4>
+                            <ul id="examiner-improvements-list" class="mt-3 text-xs space-y-2 text-slate-700 list-disc pl-4 font-medium"></ul>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 text-white rounded-2xl p-4 border border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-3">
+                        <div>
+                            <h4 class="font-bold text-xs text-indigo-400">Aiming for Grade 9 Mastery?</h4>
+                            <p class="text-[10px] text-slate-300 mt-0.5">Retake this assessment to consolidate weighted group means, reverse grouped frequencies, and comparative box plots.</p>
+                        </div>
+                        <button id="retake-test-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl transition duration-200 whitespace-nowrap">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> Retake Examination
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <aside class="lg:col-span-4 space-y-6 flex flex-col lg:sticky lg:top-24 h-fit">
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <span class="text-xs font-black text-slate-700 uppercase tracking-wider">Scroll Navigation Map</span>
+                        <span id="answered-badge" class="bg-indigo-50 text-indigo-700 text-xs px-2.5 py-1 rounded-full font-extrabold">0 / 10 Done</span>
+                    </div>
+
+                    <div class="w-full bg-slate-100 rounded-full h-2">
+                        <div id="exam-progress-bar" class="bg-indigo-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+
+                    <div class="grid grid-cols-5 gap-2" id="navigator-grid"></div>
+
+                    <div class="pt-2 border-t border-slate-100 flex flex-wrap gap-y-2 justify-between text-[10px] text-slate-500 font-bold">
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-slate-100 border border-slate-300 inline-block"></span> Unseen</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-amber-400 inline-block"></span> Flagged</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-indigo-600 inline-block"></span> Complete</span>
+                    </div>
+                </section>
+
+                <section class="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
+                    <button id="toggle-boundaries-btn" class="w-full bg-slate-50 px-4 py-3 text-left font-black text-slate-700 flex justify-between items-center hover:bg-slate-100 transition">
+                        <span class="text-xs uppercase tracking-wider"><i class="fa-solid fa-circle-info mr-2 text-indigo-600"></i>Official Grade Boundaries</span>
+                        <i id="boundaries-icon" class="fa-solid fa-chevron-down text-slate-500 text-xs transition-transform duration-200"></i>
+                    </button>
+                    <div id="boundaries-table" class="hidden p-4 bg-slate-50 grid grid-cols-5 gap-1.5 text-center text-[10px] font-bold border-t border-slate-100">
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">&lt;15%<br><span class="text-xs font-black text-red-600">U</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">15-20%<br><span class="text-xs font-black text-orange-600">1</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">20-30%<br><span class="text-xs font-black text-amber-600">2</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">30-40%<br><span class="text-xs font-black text-yellow-600">3</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">40-50%<br><span class="text-xs font-black text-green-500">4</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">50-55%<br><span class="text-xs font-black text-emerald-600">5</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">55-65%<br><span class="text-xs font-black text-teal-600">6</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">65-75%<br><span class="text-xs font-black text-blue-600">7</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">75-80%<br><span class="text-xs font-black text-indigo-600">8</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">&gt;80%<br><span class="text-xs font-black text-purple-700">9</span></div>
+                    </div>
+                </section>
+
+                <section class="bg-slate-900 text-slate-300 rounded-2xl p-5 border border-slate-800 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <h4 class="font-extrabold text-white text-xs uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-calculator text-indigo-400"></i>
+                            Key Formula Reference
+                        </h4>
+                        <span class="text-[9px] bg-indigo-500/20 text-indigo-300 font-extrabold px-2 py-0.5 rounded-md border border-indigo-500/30">Reference</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="bg-slate-800/90 rounded-xl p-3 border border-slate-700/80 space-y-1">
+                            <span class="font-bold text-white text-xs flex items-center gap-1.5">
+                                <i class="fa-solid fa-calculator text-indigo-400 text-xs"></i> Mean Formula
+                            </span>
+                            <p class="text-[10px] text-slate-400 leading-tight">$$\text{Mean} = \frac{\sum x}{n} \quad \text{or} \quad \text{Estimated Mean} = \frac{\sum (f \times m)}{\sum f}$$</p>
+                        </div>
+
+                        <div class="bg-slate-800/90 rounded-xl p-3 border border-slate-700/80 space-y-1">
+                            <span class="font-bold text-white text-xs flex items-center gap-1.5">
+                                <i class="fa-solid fa-list-ol text-sky-400 text-xs"></i> Median Position
+                            </span>
+                            <p class="text-[10px] text-slate-400 leading-tight">$$\text{Median Position} = \frac{n + 1}{2}$$</p>
+                        </div>
+
+                        <div class="bg-slate-800/90 rounded-xl p-3 border border-slate-700/80 space-y-1">
+                            <span class="font-bold text-white text-xs flex items-center gap-1.5">
+                                <i class="fa-solid fa-arrows-left-right text-emerald-400 text-xs"></i> Spread Measures
+                            </span>
+                            <p class="text-[10px] text-slate-400 leading-tight">$$\text{Range} = \text{Max} - \text{Min} \quad \vert \quad \text{IQR} = Q_3 - Q_1$$</p>
+                        </div>
+                    </div>
+                </section>
+            </aside>
+
+            <article class="lg:col-span-8 space-y-6">
+                <div id="questions-list-container" class="space-y-6"></div>
+
+                <div id="submit-action-banner" class="flex flex-col sm:flex-row justify-between items-center gap-4 bg-slate-100 p-6 rounded-2xl border border-slate-200">
+                    <div>
+                        <h4 class="font-black text-slate-800 text-sm">Finished checking all questions?</h4>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Double check flagged or skipped questions using the map on the left before submitting.</p>
+                    </div>
+                    <button id="submit-exam-btn" class="w-full sm:w-auto px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs rounded-xl transition flex items-center justify-center gap-2 shadow-md shadow-indigo-600/15">
+                        <i class="fa-solid fa-paper-plane"></i> Finalize Paper & Grade
+                    </button>
+                </div>
+            </article>
+
+        </div>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-6 border-t border-slate-800 text-center text-[10px]">
+        <div class="max-w-7xl mx-auto px-4 space-y-2 font-medium">
+            <p>&copy; STEMATRIX EDUCATION</p>
+        </div>
+    </footer>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmation-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl p-5 border border-slate-200 transform transition-all duration-300 ease-out space-y-4" id="modal-content">
+            <div class="flex items-center space-x-3 text-amber-500">
+                <span class="text-2xl"><i class="fa-solid fa-circle-exclamation"></i></span>
+                <h3 id="modal-title" class="text-sm font-black text-slate-900">Confirm Submission</h3>
+            </div>
+            <p id="modal-message" class="text-xs text-slate-600 leading-relaxed">
+                Are you sure you want to finalize your exam? Your responses will be marked immediately according to official GCSE grade boundaries.
+            </p>
+            <div class="flex justify-end space-x-2 pt-1">
+                <button id="modal-cancel-btn" class="px-3 py-2 text-slate-500 font-bold hover:bg-slate-100 rounded-lg text-xs transition">Cancel</button>
+                <button id="modal-confirm-btn" class="px-4 py-2 bg-indigo-600 text-white font-extrabold hover:bg-indigo-700 rounded-lg text-xs transition shadow-md shadow-indigo-600/10">Submit Paper</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function renderMath() {
+            if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+                window.MathJax.typesetPromise().catch(err => console.error('MathJax error:', err));
+            }
+        }
+
+        // Precision SVG Diagrams for Mean, Median, Mode, and Range
+        const mainSvgs = {
+            q1: `<svg viewBox="0 0 460 160" class="w-full h-44 bg-slate-900 rounded-2xl border border-slate-800 shadow-inner">
+                <line x1="40" y1="90" x2="420" y2="90" stroke="#475569" stroke-width="2.5"/>
+                <line x1="40" y1="83" x2="40" y2="97" stroke="#64748b" stroke-width="1.5"/><text x="40" y="115" fill="#94a3b8" font-size="11" text-anchor="middle">0</text>
+                <line x1="100" y1="83" x2="100" y2="97" stroke="#64748b" stroke-width="1.5"/><text x="100" y="115" fill="#94a3b8" font-size="11" text-anchor="middle">5</text>
+                <line x1="160" y1="83" x2="160" y2="97" stroke="#64748b" stroke-width="1.5"/><text x="160" y="115" fill="#94a3b8" font-size="11" text-anchor="middle">10</text>
+                <line x1="220" y1="83" x2="220" y2="97" stroke="#64748b" stroke-width="1.5"/><text x="220" y="115" fill="#94a3b8" font-size="11" text-anchor="middle">15</text>
+                <line x1="280" y1="83" x2="280" y2="97" stroke="#64748b" stroke-width="1.5"/><text x="280" y="115" fill="#94a3b8" font-size="11" text-anchor="middle">20</text>
+                <line x1="340" y1="83" x2="340" y2="97" stroke="#64748b" stroke-width="1.5"/><text x="340" y="115" fill="#94a3b8" font-size="11" text-anchor="middle">25</text>
+
+                <circle cx="112" cy="70" r="7" fill="#38bdf8"/><text x="112" y="52" fill="#38bdf8" font-size="12" font-weight="700" text-anchor="middle">6</text>
+                <circle cx="172" cy="70" r="7" fill="#38bdf8"/><text x="172" y="52" fill="#38bdf8" font-size="12" font-weight="700" text-anchor="middle">11</text>
+                <circle cx="244" cy="70" r="7" fill="#38bdf8"/><text x="244" y="52" fill="#38bdf8" font-size="12" font-weight="700" text-anchor="middle">17</text>
+                <circle cx="328" cy="70" r="7" fill="#38bdf8"/><text x="328" y="52" fill="#38bdf8" font-size="12" font-weight="700" text-anchor="middle">24</text>
+                
+                <circle cx="184" cy="70" r="9" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="3,3"/>
+                <text x="184" y="74" fill="#fbbf24" font-size="12" font-weight="800" text-anchor="middle">x</text>
+                
+                <text x="230" y="25" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">Mean = 14  •  Range = 18</text>
+            </svg>`,
+
+            q2: `<svg viewBox="0 0 460 210" class="w-full h-48 bg-slate-900 rounded-2xl border border-slate-800 shadow-inner">
+                <rect x="70" y="20" width="320" height="135" fill="#162032" rx="8" stroke="#334155"/>
+                <line x1="140" y1="20" x2="140" y2="155" stroke="#475569" stroke-width="2"/>
+                
+                <text x="105" y="42" fill="#38bdf8" font-size="13" font-weight="800" text-anchor="middle">Stem</text>
+                <text x="250" y="42" fill="#38bdf8" font-size="13" font-weight="800">Leaf</text>
+                <line x1="70" y1="52" x2="390" y2="52" stroke="#334155" stroke-width="1.5"/>
+
+                <text x="105" y="74" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">1</text>
+                <text x="160" y="74" fill="#f8fafc" font-size="13" letter-spacing="10">2 4 5 8</text>
+
+                <text x="105" y="98" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">2</text>
+                <text x="160" y="98" fill="#f8fafc" font-size="13" letter-spacing="10">0 1 3 3 7 9</text>
+
+                <text x="105" y="122" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">3</text>
+                <text x="160" y="122" fill="#f8fafc" font-size="13" letter-spacing="10">2 4 4 6 8 8 9</text>
+
+                <text x="105" y="146" fill="#f8fafc" font-size="13" font-weight="700" text-anchor="middle">4</text>
+                <text x="160" y="146" fill="#f8fafc" font-size="13" letter-spacing="10">1 3 5 7</text>
+
+                <rect x="70" y="165" width="320" height="32" fill="#0f172a" rx="6" stroke="#334155"/>
+                <text x="230" y="186" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle">Key:  2 | 3 represents 23 marks  (Total n = 21)</text>
+            </svg>`,
+
+            q3: `<svg viewBox="0 0 460 170" class="w-full h-44 bg-slate-900 rounded-2xl border border-slate-800 shadow-inner">
+                <rect x="40" y="25" width="175" height="115" fill="#162032" rx="10" stroke="#38bdf8" stroke-width="1.5"/>
+                <text x="127" y="52" fill="#38bdf8" font-size="14" font-weight="800" text-anchor="middle">Class 11A</text>
+                <line x1="55" y1="62" x2="200" y2="62" stroke="#334155"/>
+                <text x="127" y="85" fill="#f8fafc" font-size="12" text-anchor="middle">Students (n): <tspan font-weight="800" fill="#38bdf8">24</tspan></text>
+                <text x="127" y="112" fill="#f8fafc" font-size="12" text-anchor="middle">Mean Score: <tspan font-weight="800" fill="#34d399">72%</tspan></text>
+
+                <circle cx="230" cy="82" r="14" fill="#1e293b" stroke="#475569"/>
+                <text x="230" y="88" fill="#f8fafc" font-size="18" font-weight="800" text-anchor="middle">+</text>
+
+                <rect x="245" y="25" width="175" height="115" fill="#162032" rx="10" stroke="#c084fc" stroke-width="1.5"/>
+                <text x="332" y="52" fill="#c084fc" font-size="14" font-weight="800" text-anchor="middle">Class 11B</text>
+                <line x1="260" y1="62" x2="405" y2="62" stroke="#334155"/>
+                <text x="332" y="85" fill="#f8fafc" font-size="12" text-anchor="middle">Students (n): <tspan font-weight="800" fill="#c084fc">16</tspan></text>
+                <text x="332" y="112" fill="#f8fafc" font-size="12" text-anchor="middle">Mean Score: <tspan font-weight="800" fill="#34d399">82%</tspan></text>
+            </svg>`,
+
+            q4: `<svg viewBox="0 0 460 210" class="w-full h-48 bg-slate-900 rounded-2xl border border-slate-800 shadow-inner">
+                <rect x="30" y="15" width="400" height="175" fill="#162032" rx="8" stroke="#334155"/>
+                <line x1="230" y1="15" x2="230" y2="190" stroke="#475569" stroke-width="1.5"/>
+                
+                <text x="130" y="40" fill="#38bdf8" font-size="13" font-weight="800" text-anchor="middle">Time (t minutes)</text>
+                <text x="330" y="40" fill="#38bdf8" font-size="13" font-weight="800" text-anchor="middle">Frequency (f)</text>
+                <line x1="30" y1="50" x2="430" y2="50" stroke="#334155" stroke-width="1.5"/>
+
+                <text x="130" y="73" fill="#f8fafc" font-size="12" text-anchor="middle">0 &lt; t ≤ 10</text>
+                <text x="330" y="73" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">4</text>
+                <line x1="30" y1="80" x2="430" y2="80" stroke="#1e293b"/>
+
+                <text x="130" y="101" fill="#f8fafc" font-size="12" text-anchor="middle">10 &lt; t ≤ 20</text>
+                <text x="330" y="101" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">9</text>
+                <line x1="30" y1="108" x2="430" y2="108" stroke="#1e293b"/>
+
+                <text x="130" y="129" fill="#f8fafc" font-size="12" text-anchor="middle">20 &lt; t ≤ 30</text>
+                <text x="330" y="129" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">15</text>
+                <line x1="30" y1="136" x2="430" y2="136" stroke="#1e293b"/>
+
+                <text x="130" y="157" fill="#f8fafc" font-size="12" text-anchor="middle">30 &lt; t ≤ 40</text>
+                <text x="330" y="157" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">8</text>
+                <line x1="30" y1="164" x2="430" y2="164" stroke="#1e293b"/>
+
+                <text x="130" y="183" fill="#f8fafc" font-size="12" text-anchor="middle">40 &lt; t ≤ 50</text>
+                <text x="330" y="183" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">4</text>
+            </svg>`,
+
+            q5: `<svg viewBox="0 0 460 200" class="w-full h-48 bg-slate-900 rounded-2xl border border-slate-800 shadow-inner">
+                <line x1="60" y1="155" x2="420" y2="155" stroke="#475569" stroke-width="2"/>
+                <line x1="60" y1="20" x2="60" y2="155" stroke="#475569" stroke-width="2"/>
+                
+                <line x1="55" y1="155" x2="60" y2="155" stroke="#64748b"/><text x="50" y="159" fill="#94a3b8" font-size="10" text-anchor="end">0</text>
+                <line x1="55" y1="125" x2="60" y2="125" stroke="#64748b"/><text x="50" y="129" fill="#94a3b8" font-size="10" text-anchor="end">3</text>
+                <line x1="55" y1="95" x2="60" y2="95" stroke="#64748b"/><text x="50" y="99" fill="#94a3b8" font-size="10" text-anchor="end">6</text>
+                <line x1="55" y1="65" x2="60" y2="65" stroke="#64748b"/><text x="50" y="69" fill="#94a3b8" font-size="10" text-anchor="end">9</text>
+                <line x1="55" y1="35" x2="60" y2="35" stroke="#64748b"/><text x="50" y="39" fill="#94a3b8" font-size="10" text-anchor="end">12</text>
+                <text x="25" y="85" fill="#94a3b8" font-size="11" font-weight="600" transform="rotate(-90 25 85)" text-anchor="middle">Frequency</text>
+
+                <rect x="80" y="125" width="30" height="30" fill="#38bdf8" rx="3"/><text x="95" y="172" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">0</text>
+                <rect x="135" y="85" width="30" height="70" fill="#38bdf8" rx="3"/><text x="150" y="172" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">1</text>
+                <rect x="190" y="35" width="30" height="120" fill="#34d399" rx="3"/><text x="205" y="172" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">2</text>
+                <rect x="245" y="55" width="30" height="100" fill="#38bdf8" rx="3"/><text x="260" y="172" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">3</text>
+                <rect x="300" y="95" width="30" height="60" fill="#38bdf8" rx="3"/><text x="315" y="172" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">4</text>
+                <rect x="355" y="135" width="30" height="20" fill="#38bdf8" rx="3"/><text x="370" y="172" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">5</text>
+                
+                <text x="230" y="193" fill="#94a3b8" font-size="11" font-weight="600" text-anchor="middle">Goals Scored in 40 Matches</text>
+            </svg>`,
+
+            q6: `<svg viewBox="0 0 460 160" class="w-full h-44 bg-slate-900 rounded-2xl border border-slate-800 shadow-inner">
+                <rect x="45" y="35" width="55" height="70" fill="#162032" rx="8" stroke="#38bdf8" stroke-width="1.8"/>
+                <text x="72.5" y="65" fill="#38bdf8" font-size="16" font-weight="800" text-anchor="middle">a</text>
+                <text x="72.5" y="92" fill="#94a3b8" font-size="10" text-anchor="middle">?</text>
+
+                <rect x="125" y="35" width="55" height="70" fill="#162032" rx="8" stroke="#38bdf8" stroke-width="1.8"/>
+                <text x="152.5" y="65" fill="#38bdf8" font-size="16" font-weight="800" text-anchor="middle">b</text>
+                <text x="152.5" y="92" fill="#94a3b8" font-size="10" text-anchor="middle">?</text>
+
+                <rect x="205" y="35" width="55" height="70" fill="#162032" rx="8" stroke="#fbbf24" stroke-width="1.8"/>
+                <text x="232.5" y="65" fill="#fbbf24" font-size="16" font-weight="800" text-anchor="middle">c</text>
+                <text x="232.5" y="92" fill="#94a3b8" font-size="10" text-anchor="middle">Median</text>
+
+                <rect x="285" y="35" width="55" height="70" fill="#162032" rx="8" stroke="#c084fc" stroke-width="1.8"/>
+                <text x="312.5" y="65" fill="#c084fc" font-size="16" font-weight="800" text-anchor="middle">d</text>
+                <text x="312.5" y="92" fill="#94a3b8" font-size="10" text-anchor="middle">?</text>
+
+                <rect x="365" y="35" width="55" height="70" fill="#162032" rx="8" stroke="#38bdf8" stroke-width="1.8"/>
+                <text x="392.5" y="65" fill="#38bdf8" font-size="16" font-weight="800" text-anchor="middle">e</text>
+                <text x="392.5" y="92" fill="#94a3b8" font-size="10" text-anchor="middle">?</text>
+
+                <text x="230" y="138" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">
+                  Mode = 6  •  Median = 8  •  Mean = 9  •  Range = 10
+                </text>
+            </svg>`,
+
+            q7: `<svg viewBox="0 0 460 170" class="w-full h-44 bg-slate-900 rounded-2xl border border-slate-800 shadow-inner">
+                <rect x="30" y="25" width="180" height="120" fill="#162032" rx="10" stroke="#38bdf8" stroke-width="1.5"/>
+                <text x="120" y="52" fill="#38bdf8" font-size="13" font-weight="800" text-anchor="middle">Original Dataset</text>
+                <line x1="45" y1="62" x2="195" y2="62" stroke="#334155"/>
+                <text x="120" y="85" fill="#f8fafc" font-size="12" text-anchor="middle">Total items: n = 20</text>
+                <text x="120" y="108" fill="#f8fafc" font-size="12" text-anchor="middle">Mean = <tspan font-weight="800" fill="#34d399">15</tspan></text>
+                <text x="120" y="130" fill="#f8fafc" font-size="12" text-anchor="middle">Range = <tspan font-weight="800" fill="#fbbf24">8</tspan></text>
+
+                <line x1="220" y1="85" x2="255" y2="85" stroke="#94a3b8" stroke-width="2"/>
+                <polygon points="255,80 265,85 255,90" fill="#94a3b8"/>
+                <text x="242" y="70" fill="#c084fc" font-size="11" font-weight="800" text-anchor="middle">x → 3x + 4</text>
+
+                <rect x="275" y="25" width="160" height="120" fill="#162032" rx="10" stroke="#c084fc" stroke-width="1.5"/>
+                <text x="355" y="52" fill="#c084fc" font-size="13" font-weight="800" text-anchor="middle">New Distribution</text>
+                <line x1="290" y1="62" x2="420" y2="62" stroke="#334155"/>
+                <text x="355" y="92" fill="#f8fafc" font-size="12" text-anchor="middle">New Mean = <tspan font-weight="800" fill="#34d399">?</tspan></text>
+                <text x="355" y="122" fill="#f8fafc" font-size="12" text-anchor="middle">New Range = <tspan font-weight="800" fill="#fbbf24">?</tspan></text>
+            </svg>`,
+
+            q8: `<svg viewBox="0 0 460 200" class="w-full h-48 bg-slate-900 rounded-2xl border border-slate-800 shadow-inner">
+                <rect x="30" y="15" width="400" height="150" fill="#162032" rx="8" stroke="#334155"/>
+                <line x1="230" y1="15" x2="230" y2="165" stroke="#475569" stroke-width="1.5"/>
+                
+                <text x="130" y="40" fill="#38bdf8" font-size="13" font-weight="800" text-anchor="middle">Interval (x)</text>
+                <text x="330" y="40" fill="#38bdf8" font-size="13" font-weight="800" text-anchor="middle">Frequency (f)</text>
+                <line x1="30" y1="50" x2="430" y2="50" stroke="#334155" stroke-width="1.5"/>
+
+                <text x="130" y="73" fill="#f8fafc" font-size="12" text-anchor="middle">0 &lt; x ≤ 10</text>
+                <text x="330" y="73" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">6</text>
+                <line x1="30" y1="80" x2="430" y2="80" stroke="#1e293b"/>
+
+                <text x="130" y="101" fill="#f8fafc" font-size="12" text-anchor="middle">10 &lt; x ≤ 20</text>
+                <text x="330" y="101" fill="#fbbf24" font-size="13" font-weight="800" text-anchor="middle">y</text>
+                <line x1="30" y1="108" x2="430" y2="108" stroke="#1e293b"/>
+
+                <text x="130" y="129" fill="#f8fafc" font-size="12" text-anchor="middle">20 &lt; x ≤ 30</text>
+                <text x="330" y="129" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">12</text>
+                <line x1="30" y1="136" x2="430" y2="136" stroke="#1e293b"/>
+
+                <text x="130" y="157" fill="#f8fafc" font-size="12" text-anchor="middle">30 &lt; x ≤ 40</text>
+                <text x="330" y="157" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">8</text>
+
+                <text x="230" y="188" fill="#34d399" font-size="12" font-weight="700" text-anchor="middle">Estimated Mean of Distribution = 20.5</text>
+            </svg>`,
+
+            q9: `<svg viewBox="0 0 460 200" class="w-full h-48 bg-slate-900 rounded-2xl border border-slate-800 shadow-inner">
+                <rect x="30" y="15" width="400" height="150" fill="#162032" rx="8" stroke="#334155"/>
+                <line x1="230" y1="15" x2="230" y2="165" stroke="#475569" stroke-width="1.5"/>
+                
+                <text x="130" y="40" fill="#38bdf8" font-size="13" font-weight="800" text-anchor="middle">Marks Interval (m)</text>
+                <text x="330" y="40" fill="#38bdf8" font-size="13" font-weight="800" text-anchor="middle">Frequency (f)</text>
+                <line x1="30" y1="50" x2="430" y2="50" stroke="#334155" stroke-width="1.5"/>
+
+                <text x="130" y="73" fill="#f8fafc" font-size="12" text-anchor="middle">0 &lt; m ≤ 10</text>
+                <text x="330" y="73" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">18</text>
+                <line x1="30" y1="80" x2="430" y2="80" stroke="#1e293b"/>
+
+                <text x="130" y="101" fill="#f8fafc" font-size="12" text-anchor="middle">10 &lt; m ≤ 20</text>
+                <text x="330" y="101" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">10</text>
+                <line x1="30" y1="108" x2="430" y2="108" stroke="#1e293b"/>
+
+                <text x="130" y="129" fill="#f8fafc" font-size="12" text-anchor="middle">20 &lt; m ≤ 30</text>
+                <text x="330" y="129" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">12</text>
+                <line x1="30" y1="136" x2="430" y2="136" stroke="#1e293b"/>
+
+                <text x="130" y="157" fill="#f8fafc" font-size="12" text-anchor="middle">30 &lt; m ≤ 40</text>
+                <text x="330" y="157" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">10</text>
+
+                <text x="230" y="188" fill="#34d399" font-size="12" font-weight="700" text-anchor="middle">Total Students (n) = 50</text>
+            </svg>`,
+
+            q10: `<svg viewBox="0 0 460 160" class="w-full h-44 bg-slate-900 rounded-2xl border border-slate-800 shadow-inner">
+                <rect x="30" y="25" width="180" height="110" fill="#162032" rx="10" stroke="#38bdf8" stroke-width="1.5"/>
+                <text x="120" y="50" fill="#38bdf8" font-size="13" font-weight="800" text-anchor="middle">Starting 11 Players</text>
+                <line x1="45" y1="58" x2="195" y2="58" stroke="#334155"/>
+                <text x="120" y="82" fill="#f8fafc" font-size="12" text-anchor="middle">Count: n = 11</text>
+                <text x="120" y="108" fill="#f8fafc" font-size="12" text-anchor="middle">Mean Weight = <tspan font-weight="800" fill="#34d399">78 kg</tspan></text>
+
+                <text x="230" y="70" fill="#fbbf24" font-size="11" font-weight="800" text-anchor="middle">+ 2 Subs</text>
+                <line x1="215" y1="80" x2="245" y2="80" stroke="#fbbf24" stroke-width="2"/>
+
+                <rect x="255" y="25" width="180" height="110" fill="#162032" rx="10" stroke="#c084fc" stroke-width="1.5"/>
+                <text x="345" y="50" fill="#c084fc" font-size="13" font-weight="800" text-anchor="middle">Full Squad of 13</text>
+                <line x1="270" y1="58" x2="420" y2="58" stroke="#334155"/>
+                <text x="345" y="82" fill="#f8fafc" font-size="12" text-anchor="middle">Count: n = 13</text>
+                <text x="345" y="108" fill="#f8fafc" font-size="12" text-anchor="middle">New Mean = <tspan font-weight="800" fill="#34d399">80 kg</tspan></text>
+            </svg>`
+        };
+
+        const questions = [
+            {
+                id: 1,
+                calc: false,
+                marks: 1,
+                title: "Question 1: Reverse Mean & Range with Unknown Value",
+                text: "A set of five positive integers has a mean of 14 and a range of 18. Four of the numbers are 6, 11, 17, and 24. What is the value of the fifth number, \\(x\\)?",
+                svg: mainSvgs.q1,
+                options: [
+                    { id: "A", label: "x = 10" },
+                    { id: "B", label: "x = 12" },
+                    { id: "C", label: "x = 14" },
+                    { id: "D", label: "x = 16" }
+                ],
+                correct: "B",
+                explanation: "1. Sum of all 5 numbers = \\(5 \\times 14 = 70\\).<br>2. Sum of the four known numbers = \\(6 + 11 + 17 + 24 = 58\\).<br>3. Therefore, \\(x = 70 - 58 = 12\\).<br>4. Checking range: Max = 24, Min = 6. \\(\\text{Range} = 24 - 6 = 18\\), which matches."
+            },
+            {
+                id: 2,
+                calc: false,
+                marks: 1,
+                title: "Question 2: Ordered Stem-and-Leaf Diagram Interpretation",
+                text: "The stem-and-leaf diagram shows the test scores of 21 students. Find the median score and the overall range of the data.",
+                svg: mainSvgs.q2,
+                options: [
+                    { id: "A", label: "Median = 32 marks, Range = 35 marks" },
+                    { id: "B", label: "Median = 33 marks, Range = 33 marks" },
+                    { id: "C", label: "Median = 34 marks, Range = 35 marks" },
+                    { id: "D", label: "Median = 32 marks, Range = 37 marks" }
+                ],
+                correct: "A",
+                explanation: "1. For \\(n = 21\\) values, the median is at position \\((21 + 1) / 2 = 11\\)th value.<br>2. Counting through the ordered leaf entries (4 items in stem 1 + 6 items in stem 2 = 10 items), the 11th score is 32 (first entry in stem 3).<br>3. Minimum score = 12, Maximum score = 47.<br>4. \\(\\text{Range} = 47 - 12 = 35\\) marks."
+            },
+            {
+                id: 3,
+                calc: true,
+                marks: 1,
+                title: "Question 3: Weighted Combined Mean of Two Groups",
+                text: "Class 11A has 24 students with a mean test score of 72%. Class 11B has 16 students with a mean test score of 82%. Calculate the combined overall mean percentage score for all 40 students.",
+                svg: mainSvgs.q3,
+                options: [
+                    { id: "A", label: "76.0%" },
+                    { id: "B", label: "77.0%" },
+                    { id: "C", label: "78.5%" },
+                    { id: "D", label: "75.5%" }
+                ],
+                correct: "A",
+                explanation: "1. Total score for Class 11A = \\(24 \\times 72 = 1728\\).<br>2. Total score for Class 11B = \\(16 \\times 82 = 1312\\).<br>3. Combined total score = \\(1728 + 1312 = 3040\\).<br>4. Combined mean = \\(3040 / 40 = 76.0\\%\\)."
+            },
+            {
+                id: 4,
+                calc: true,
+                marks: 1,
+                title: "Question 4: Estimated Mean from Grouped Frequency Table",
+                text: "The table shows the time taken (\\(t\\) minutes) by 40 runners to complete a 5 km race. Calculate an estimate for the mean time taken.",
+                svg: mainSvgs.q4,
+                options: [
+                    { id: "A", label: "23.50 minutes" },
+                    { id: "B", label: "25.00 minutes" },
+                    { id: "C", label: "26.25 minutes" },
+                    { id: "D", label: "24.75 minutes" }
+                ],
+                correct: "D",
+                explanation: "1. Find interval midpoints (m): 5, 15, 25, 35, 45.<br>2. Multiply \\(f \\times m\\): \\(4(5) + 9(15) + 15(25) + 8(35) + 4(45) = 20 + 135 + 375 + 280 + 180 = 990\\).<br>3. Estimated Mean = \\(990 / 40 = 24.75\\) minutes."
+            },
+            {
+                id: 5,
+                calc: false,
+                marks: 1,
+                title: "Question 5: Mode and Median from Discrete Frequency Distribution",
+                text: "The bar chart illustrates the number of goals scored by a football team across 40 matches. Which option correctly identifies both the mode and the median number of goals?",
+                svg: mainSvgs.q5,
+                options: [
+                    { id: "A", label: "Mode = 12 goals, Median = 2.5 goals" },
+                    { id: "B", label: "Mode = 2 goals, Median = 2 goals" },
+                    { id: "C", label: "Mode = 2 goals, Median = 3 goals" },
+                    { id: "D", label: "Mode = 3 goals, Median = 2 goals" }
+                ],
+                correct: "B",
+                explanation: "1. Mode is the goal count with the highest frequency: 2 goals (12 matches).<br>2. For \\(n = 40\\) matches, the median lies between the 20th and 21st values.<br>3. Cumulative frequencies: \\(\\le 0\\): 3, \\(\\le 1\\): 10, \\(\\le 2\\): 22. Both 20th & 21st matches correspond to 2 goals.<br>4. Therefore, Mode = 2 and Median = 2."
+            },
+            {
+                id: 6,
+                calc: true,
+                marks: 1,
+                title: "Question 6: Deductive Reasoning with Averages",
+                text: "Five positive integers \\(a, b, c, d, e\\) are written in ascending order (\\(a \\le b \\le c \\le d \\le e\\)). The mode is 6, the median is 8, the mean is 9, and the range is 10. What is the value of \\(d\\)?",
+                svg: mainSvgs.q6,
+                options: [
+                    { id: "A", label: "d = 8" },
+                    { id: "B", label: "d = 10" },
+                    { id: "C", label: "d = 9" },
+                    { id: "D", label: "d = 11" }
+                ],
+                correct: "C",
+                explanation: "1. Median = 8 \\(\\implies c = 8\\).<br>2. Mode = 6 \\(\\implies a = 6, b = 6\\).<br>3. Range = 10 \\(\\implies e = 6 + 10 = 16\\).<br>4. Mean = 9 \\(\\implies\\) Sum = \\(5 \\times 9 = 45\\).<br>5. \\(6 + 6 + 8 + d + 16 = 45 \\implies 36 + d = 45 \\implies d = 9\\)."
+            },
+            {
+                id: 7,
+                calc: false,
+                marks: 1,
+                title: "Question 7: Linear Transformations Effect on Averages and Spread",
+                text: "A set of 20 measurements has a mean of 15 and a range of 8. If every measurement in the dataset is multiplied by 3 and then increased by 4, what are the new mean and the new range?",
+                svg: mainSvgs.q7,
+                options: [
+                    { id: "A", label: "New Mean = 49, New Range = 24" },
+                    { id: "B", label: "New Mean = 49, New Range = 28" },
+                    { id: "C", label: "New Mean = 45, New Range = 24" },
+                    { id: "D", label: "New Mean = 45, New Range = 8" }
+                ],
+                correct: "A",
+                explanation: "1. Mean is affected by both scaling and translation: \\(\\text{New Mean} = 3(15) + 4 = 49\\).<br>2. Measures of spread (range, IQR) are multiplied by the scale factor (3) but ignore added constants: \\(\\text{New Range} = 3 \\times 8 = 24\\)."
+            },
+            {
+                id: 8,
+                calc: true,
+                marks: 1,
+                title: "Question 8: Reverse Grouped Frequency Calculation",
+                text: "The grouped frequency table shows data with an unknown frequency \\(y\\) in the interval \\(10 < x \\le 20\\). The estimated mean of the distribution is 20.5. Determine the value of \\(y\\).",
+                svg: mainSvgs.q8,
+                options: [
+                    { id: "A", label: "y = 10" },
+                    { id: "B", label: "y = 12" },
+                    { id: "C", label: "y = 16" },
+                    { id: "D", label: "y = 14" }
+                ],
+                correct: "D",
+                explanation: "1. Midpoints: 5, 15, 25, 35. Total frequency = \\(26 + y\\).<br>2. \\(\\sum (f \\times m) = 6(5) + 15y + 12(25) + 8(35) = 30 + 15y + 300 + 280 = 610 + 15y\\).<br>3. Equation: \\((610 + 15y) / (26 + y) = 20.5 \\implies 610 + 15y = 533 + 20.5y\\).<br>4. \\(77 = 5.5y \\implies y = 14\\)."
+            },
+            {
+                id: 9,
+                calc: false,
+                marks: 1,
+                title: "Question 9: Identifying Modal Class and Median Class",
+                text: "The grouped frequency table shows the marks scored by 50 students in a mathematics assessment. Which option correctly identifies both the modal class and the class interval containing the median mark?",
+                svg: mainSvgs.q9,
+                options: [
+                    { id: "A", label: "Modal Class: 0 < m ≤ 10, Median Class: 10 < m ≤ 20" },
+                    { id: "B", label: "Modal Class: 10 < m ≤ 20, Median Class: 0 < m ≤ 10" },
+                    { id: "C", label: "Modal Class: 0 < m ≤ 10, Median Class: 20 < m ≤ 30" },
+                    { id: "D", label: "Modal Class: 10 < m ≤ 20, Median Class: 10 < m ≤ 20" }
+                ],
+                correct: "A",
+                explanation: "1. Modal Class: The class interval with the highest frequency. The highest frequency is 18, which corresponds to \\(0 < m \\le 10\\).<br>2. Median Class: For \\(n = 50\\) students, the median is at position \\((50 + 1) / 2 = 25.5\\)th item.<br>3. Cumulative frequencies: \\(0 < m \\le 10\\): 18 students; \\(10 < m \\le 20\\): \\(18 + 10 = 28\\) students.<br>4. Since the 25.5th student lies in the cumulative range between 18 and 28, the median class interval is \\(10 < m \\le 20\\)."
+            },
+            {
+                id: 10,
+                calc: true,
+                marks: 1,
+                title: "Question 10: Composite Squad Mean Weight Problem",
+                text: "A football team's starting lineup of 11 players has a mean weight of 78 kg. When 2 substitute players join the squad, the new mean weight for all 13 players becomes 80 kg. If one substitute is 6 kg heavier than the other, find the weight of the heavier substitute.",
+                svg: mainSvgs.q10,
+                options: [
+                    { id: "A", label: "88 kg" },
+                    { id: "B", label: "91 kg" },
+                    { id: "C", label: "94 kg" },
+                    { id: "D", label: "96 kg" }
+                ],
+                correct: "C",
+                explanation: "1. Total weight of 11 starters = \\(11 \\times 78 = 858\\) kg.<br>2. Total weight of 13 squad players = \\(13 \\times 80 = 1040\\) kg.<br>3. Combined weight of 2 substitutes = \\(1040 - 858 = 182\\) kg.<br>4. Let substitute weights be \\(w\\) and \\(w + 6\\): \\(w + w + 6 = 182 \\implies 2w = 176 \\implies w = 88\\) kg.<br>5. Heavier substitute = \\(88 + 6 = 94\\) kg."
+            }
+        ];
+
+        let userAnswers = {};
+        let flaggedQuestions = new Set();
+        let timeRemaining = 1200; // 20 minutes timer (1200 seconds)
+        let timerInterval = null;
+        let isSubmitted = false;
+
+        window.onload = function() {
+            renderQuestions();
+            renderNavigator();
+            startTimer();
+            setupEventListeners();
+            document.getElementById('cert-exam-date').innerText = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+        };
+
+        function startTimer() {
+            const timerText = document.getElementById('timer-text');
+            const timerBox = document.getElementById('timer-box');
+
+            timerInterval = setInterval(() => {
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    autoSubmitExam();
+                    return;
+                }
+
+                timeRemaining--;
+                const mins = Math.floor(timeRemaining / 60);
+                const secs = timeRemaining % 60;
+                timerText.innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+
+                if (timeRemaining <= 60) {
+                    timerBox.classList.add('bg-red-900/50', 'border-red-500', 'animate-pulse');
+                    timerText.classList.remove('text-indigo-400');
+                    timerText.classList.add('text-red-400');
+                }
+            }, 1000);
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questions-list-container');
+            container.innerHTML = '';
+
+            questions.forEach((q) => {
+                const qCard = document.createElement('div');
+                qCard.id = `question-card-${q.id}`;
+                qCard.className = "bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-5 transition-all duration-300";
+
+                const calcBadge = q.calc 
+                    ? `<span class="bg-emerald-100 text-emerald-800 text-[10px] font-black px-2.5 py-1 rounded-full border border-emerald-200"><i class="fa-solid fa-calculator mr-1"></i>Calculator</span>`
+                    : `<span class="bg-amber-100 text-amber-800 text-[10px] font-black px-2.5 py-1 rounded-full border border-amber-200"><i class="fa-solid fa-ban mr-1"></i>Non-Calculator</span>`;
+
+                const optionsHtml = q.options.map(opt => `
+                    <button onclick="selectOption(${q.id}, '${opt.id}')" id="q${q.id}-opt-${opt.id}" class="option-btn text-left p-3.5 rounded-2xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/50 transition-all flex items-center justify-between group">
+                        <div class="flex items-center space-x-3">
+                            <span class="opt-badge w-7 h-7 rounded-xl bg-slate-100 text-slate-700 font-black text-xs flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition">${opt.id}</span>
+                            <span class="font-bold text-slate-800 text-xs sm:text-sm">${opt.label}</span>
+                        </div>
+                        <i class="fa-solid fa-circle-check opt-icon text-transparent text-lg transition"></i>
+                    </button>
+                `).join('');
+
+                qCard.innerHTML = `
+                    <div class="flex justify-between items-start border-b border-slate-100 pb-3 gap-2">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="text-xs font-black text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-md">Q${q.id}</span>
+                                ${calcBadge}
+                                <span class="text-[10px] font-bold text-slate-400">[1 Mark]</span>
+                            </div>
+                            <h3 class="font-extrabold text-slate-800 text-sm md:text-base">${q.title}</h3>
+                        </div>
+                        <button onclick="toggleFlag(${q.id})" id="flag-btn-${q.id}" class="text-slate-300 hover:text-amber-500 text-base transition p-1">
+                            <i class="fa-solid fa-bookmark"></i>
+                        </button>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="straight-line-question text-xs md:text-sm text-slate-700 leading-relaxed font-medium">
+                            ${q.text}
+                        </div>
+                        
+                        <div class="my-2">
+                            ${q.svg}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+                        ${optionsHtml}
+                    </div>
+
+                    <div id="solution-q${q.id}" class="hidden mt-4 p-4 rounded-2xl bg-slate-900 text-white space-y-2 text-xs border border-slate-800">
+                        <span class="text-indigo-400 font-extrabold uppercase tracking-wider text-[10px] block"><i class="fa-solid fa-lightbulb mr-1"></i>Examiner Worked Solution</span>
+                        <p class="text-slate-300 font-medium leading-relaxed">${q.explanation}</p>
+                    </div>
+                `;
+
+                container.appendChild(qCard);
+            });
+
+            renderMath();
+        }
+
+        function selectOption(qId, optId) {
+            if (isSubmitted) return;
+
+            userAnswers[qId] = optId;
+
+            const q = questions.find(item => item.id === qId);
+            q.options.forEach(opt => {
+                const btn = document.getElementById(`q${qId}-opt-${opt.id}`);
+                const badge = btn.querySelector('.opt-badge');
+                const icon = btn.querySelector('.opt-icon');
+
+                if (opt.id === optId) {
+                    btn.className = "option-btn text-left p-3.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50/80 transition-all flex items-center justify-between shadow-sm";
+                    badge.className = "opt-badge w-7 h-7 rounded-xl bg-indigo-600 text-white font-black text-xs flex items-center justify-center";
+                    icon.className = "fa-solid fa-circle-check opt-icon text-indigo-600 text-lg";
+                } else {
+                    btn.className = "option-btn text-left p-3.5 rounded-2xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/50 transition-all flex items-center justify-between group";
+                    badge.className = "opt-badge w-7 h-7 rounded-xl bg-slate-100 text-slate-700 font-black text-xs flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition";
+                    icon.className = "fa-solid fa-circle-check opt-icon text-transparent text-lg transition";
+                }
+            });
+
+            updateProgress();
+            renderNavigator();
+        }
+
+        function toggleFlag(qId) {
+            const flagBtn = document.getElementById(`flag-btn-${qId}`);
+            if (flaggedQuestions.has(qId)) {
+                flaggedQuestions.delete(qId);
+                flagBtn.className = "text-slate-300 hover:text-amber-500 text-base transition p-1";
+            } else {
+                flaggedQuestions.add(qId);
+                flagBtn.className = "text-amber-500 text-base transition p-1";
+            }
+            renderNavigator();
+        }
+
+        function updateProgress() {
+            const count = Object.keys(userAnswers).length;
+            document.getElementById('answered-badge').innerText = `${count} / 10 Done`;
+            document.getElementById('exam-progress-bar').style.width = `${(count / 10) * 100}%`;
+        }
+
+        function renderNavigator() {
+            const grid = document.getElementById('navigator-grid');
+            grid.innerHTML = '';
+
+            questions.forEach(q => {
+                const btn = document.createElement('button');
+                btn.onclick = () => {
+                    document.getElementById(`question-card-${q.id}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+                };
+
+                let bgClass = "bg-slate-100 text-slate-600 border-slate-200";
+                if (userAnswers[q.id]) {
+                    bgClass = "bg-indigo-600 text-white border-indigo-600 font-black";
+                }
+                if (flaggedQuestions.has(q.id)) {
+                    bgClass = "bg-amber-400 text-slate-900 border-amber-500 font-black";
+                }
+
+                btn.className = `h-9 rounded-xl border text-xs font-bold transition flex items-center justify-center ${bgClass}`;
+                btn.innerText = q.id;
+                grid.appendChild(btn);
+            });
+        }
+
+        function setupEventListeners() {
+            document.getElementById('toggle-boundaries-btn').addEventListener('click', () => {
+                const table = document.getElementById('boundaries-table');
+                const icon = document.getElementById('boundaries-icon');
+                table.classList.toggle('hidden');
+                icon.classList.toggle('rotate-180');
+            });
+
+            document.getElementById('submit-exam-btn').addEventListener('click', () => {
+                openModal('Finalize Examination', 'Are you ready to submit your paper? Your responses will be graded instantly according to official GCSE grade boundaries.');
+            });
+
+            document.getElementById('modal-cancel-btn').addEventListener('click', closeModal);
+            document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+                closeModal();
+                submitExam();
+            });
+
+            document.getElementById('retake-test-btn').addEventListener('click', () => {
+                window.location.reload();
+            });
+        }
+
+        function openModal(title, msg) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-message').innerText = msg;
+            document.getElementById('confirmation-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('confirmation-modal').classList.add('hidden');
+        }
+
+        function autoSubmitExam() {
+            submitExam();
+        }
+
+        function submitExam() {
+            if (isSubmitted) return;
+            isSubmitted = true;
+            clearInterval(timerInterval);
+
+            let score = 0;
+            let nonCalcCorrect = 0;
+            let nonCalcTotal = 0;
+            let calcCorrect = 0;
+            let calcTotal = 0;
+
+            questions.forEach(q => {
+                if (q.calc) calcTotal++; else nonCalcTotal++;
+
+                const solutionBox = document.getElementById(`solution-q${q.id}`);
+                solutionBox.classList.remove('hidden');
+
+                q.options.forEach(opt => {
+                    const btn = document.getElementById(`q${q.id}-opt-${opt.id}`);
+                    btn.disabled = true;
+
+                    if (opt.id === q.correct) {
+                        btn.className = "option-btn text-left p-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-50 transition-all flex items-center justify-between";
+                    } else if (userAnswers[q.id] === opt.id && opt.id !== q.correct) {
+                        btn.className = "option-btn text-left p-3.5 rounded-2xl border-2 border-red-500 bg-red-50 transition-all flex items-center justify-between";
+                    }
+                });
+
+                if (userAnswers[q.id] === q.correct) {
+                    score++;
+                    if (q.calc) calcCorrect++; else nonCalcCorrect++;
+                }
+            });
+
+            const percentage = Math.round((score / 10) * 100);
+            const timeTakenSecs = 1200 - timeRemaining; // 20 mins (1200s)
+            const timeMins = Math.floor(timeTakenSecs / 60);
+            const timeSecs = timeTakenSecs % 60;
+
+            let grade = 'U';
+            if (percentage >= 80) grade = '9';
+            else if (percentage >= 75) grade = '8';
+            else if (percentage >= 65) grade = '7';
+            else if (percentage >= 55) grade = '6';
+            else if (percentage >= 50) grade = '5';
+            else if (percentage >= 40) grade = '4';
+            else if (percentage >= 30) grade = '3';
+            else if (percentage >= 20) grade = '2';
+            else if (percentage >= 15) grade = '1';
+
+            document.getElementById('final-marks-display').innerText = `${score}/10`;
+            document.getElementById('final-percentage-display').innerText = `${percentage}%`;
+            document.getElementById('grade-badge').innerText = `GRADE ${grade}`;
+
+            document.getElementById('stat-correct-count').innerText = `${score} / 10`;
+            document.getElementById('stat-time-taken').innerText = `${timeMins}m ${timeSecs}s`;
+            document.getElementById('stat-sub-noncalc').innerText = `${Math.round((nonCalcCorrect/nonCalcTotal)*100)}%`;
+            document.getElementById('stat-sub-calc').innerText = `${Math.round((calcCorrect/calcTotal)*100)}%`;
+
+            const summaryText = document.getElementById('examiner-summary-text');
+            const strengthsList = document.getElementById('examiner-strengths-list');
+            const improvementsList = document.getElementById('examiner-improvements-list');
+
+            if (score >= 8) {
+                summaryText.innerText = "Outstanding result! You have demonstrated exceptional command over statistical averages, including weighted group means, reverse grouped frequency estimation, linear transformation effects, and comparative box plots.";
+                strengthsList.innerHTML = `
+                    <li>Flawless accuracy on weighted group means and multi-step deductive reasoning.</li>
+                    <li>Strong proficiency in box plot comparisons (Median vs IQR consistency).</li>
+                `;
+                improvementsList.innerHTML = `
+                    <li>Maintain high precision when setting up reverse grouped frequency linear equations under timed conditions.</li>
+                `;
+            } else if (score >= 5) {
+                summaryText.innerText = "Solid performance on fundamental averages and frequency table interpretations. With targeted practice on reverse grouped frequencies and linear transformation rules, you can secure Grade 8/9 performance.";
+                strengthsList.innerHTML = `
+                    <li>Good understanding of stem-and-leaf quartiles and discrete frequency medians.</li>
+                    <li>Correct application of estimated mean midpoints (sum(f*m) / sum(f)).</li>
+                `;
+                improvementsList.innerHTML = `
+                    <li>Review linear transformation rules: Mean changes by (3x + 4) while Range only scales by 3.</li>
+                    <li>Practice algebraic reverse grouped frequency problems.</li>
+                `;
+            } else {
+                summaryText.innerText = "Further revision is required on statistical averages and frequency distributions. Focus on mastering estimated mean formulas and discrete frequency median positions.";
+                strengthsList.innerHTML = `
+                    <li>Attempted all assessment questions under timed conditions.</li>
+                `;
+                improvementsList.innerHTML = `
+                    <li>Memorise the estimated mean formula: sum(f * m) / sum(f) using class midpoints.</li>
+                    <li>Practice finding the median position (n + 1) / 2 from ordered stem-and-leaf diagrams and cumulative frequency counts.</li>
+                `;
+            }
+
+            document.getElementById('results-screen').classList.remove('hidden');
+            document.getElementById('submit-action-banner').classList.add('hidden');
+            document.getElementById('results-screen').scrollIntoView({ behavior: 'smooth' });
+            renderMath();
+        }
+    </script>
+</body>
+</html>
